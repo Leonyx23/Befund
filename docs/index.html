@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Befundbögen</title>
+<meta name="description" content="20 Word-Vorlagen für die physiotherapeutische Untersuchung nach ICF zum Herunterladen.">
+<meta name="theme-color" content="#0b6e83">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical, practical – a tool you open mid-shift.
+   IDEA: a Befundmappe – a binder of blank forms behind index tabs.
+   PICTURE: the paper sheets themselves, laid out on the desk.
+   COLOUR and TYPE: petrol tape-cyan field, white paper, kinesio-pink accent; Figtree.
+   LAYOUT: petrol header band, sticky search + tab row, sections of sheet cards. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#e6f2f4,#0b181c);--ink:light-dark(#10232a,#e4f0f2);--soft:light-dark(#4a626a,#9db6bd);
+ --band:light-dark(#0b6e83,#0a4d5c);--bandInk:#ffffff;--card:light-dark(#ffffff,#13272d);
+ --line:light-dark(#c9dfe4,#24414a);--accent:#e0457b;--accentInk:#ffffff;--desk:light-dark(#d3e8ec,#0f2228)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--band);color:var(--bandInk);padding-bottom:clamp(24px,3vw,40px)}
+.hd{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800;text-wrap:balance;letter-spacing:-.01em}
+.lead{margin:0;max-width:56ch;font-size:17px;opacity:.92}
+.steps{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0;padding:0;list-style:none;font-size:15px}
+.steps li{display:flex;align-items:center;gap:8px}
+.steps b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.18);font-size:13px}
+.zip{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--accent);color:var(--accentInk);font-weight:700;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.zip svg{width:20px;height:20px}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-direction:column;gap:10px;padding:12px max(5vw,16px) 0}
+.search{position:relative}
+.search input{width:100%;min-height:46px;padding:0 14px 0 42px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.search svg{position:absolute;left:13px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--soft)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px 10px 0 0;background:var(--desk);color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.tabs a span{color:var(--soft);font-size:13px}
+.tabs a:hover{background:var(--card)}
+main.band{padding-top:24px}
+section{margin:0 0 40px;scroll-margin-top:130px}
+h2{font-size:22px;line-height:1.2;margin:0 0 4px;font-weight:700}
+.sub{margin:0 0 16px;color:var(--soft);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:18px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sheet{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1/1.12;padding:14px;background:var(--desk);border:0;border-bottom:1px solid var(--line);position:relative}
+.sheet img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.06),0 8px 20px rgba(16,35,42,.16);border-radius:2px;transition:transform .2s ease}
+.sheet:hover img{transform:translateY(-3px)}
+.sheet .pg{position:absolute;right:10px;bottom:10px;padding:2px 8px;border-radius:999px;background:var(--card);color:var(--soft);font-size:13px}
+.info{display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px;flex:1}
+.info h3{margin:0;font-size:16px;line-height:1.25;font-weight:700}
+.info p{margin:0;color:var(--soft);font-size:14px;line-height:1.4;flex:1}
+.dl{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:10px;background:var(--band);color:var(--bandInk);font-weight:700;font-size:15px}
+.dl svg{width:18px;height:18px;flex:none}
+.dl[aria-busy=true]{opacity:.7}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.empty{display:none;padding:40px 0;color:var(--soft);font-size:17px}
+.note{display:none;margin:0 0 20px;padding:12px 16px;border-radius:12px;background:var(--card);border:1.5px solid var(--accent);font-size:15px}
+footer{padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:13px}
+.ov{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;background:var(--bg)}
+.ov.on{display:flex}
+.ovh{display:flex;align-items:center;gap:10px;padding:10px max(4vw,12px);background:var(--band);color:var(--bandInk)}
+.ovh h3{margin:0;flex:1;font-size:17px;line-height:1.25}
+.ovh .dl{margin:0;padding:0 16px;background:var(--accent)}
+.x{width:44px;height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.15);color:#fff;font-size:24px;line-height:1}
+.pages{flex:1;overflow:auto;padding:20px max(4vw,12px) 40px;display:flex;flex-direction:column;align-items:center;gap:18px;background:var(--desk)}
+.pages img{width:100%;max-width:820px;height:auto;background:#fff;box-shadow:0 8px 24px rgba(16,35,42,.18)}
+.toast{position:fixed;left:50%;bottom:24px;z-index:30;transform:translate(-50%,20px);opacity:0;max-width:min(92vw,460px);padding:12px 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:15px;transition:.25s ease;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.sheet img,.toast{transition:none}}
+</style>
+<style>
+.hdbtns{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.zip,.appbtn{justify-content:center;text-decoration:none}
+.appbtn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;color:#fff;font-weight:700;white-space:nowrap}
+.appbtn svg{width:20px;height:20px}
+.appbtn:hover{background:rgba(255,255,255,.12)}
+a.dl{text-decoration:none}
+html.is-app .appbtn,html.is-app .web-only{display:none}
+html:not(.is-app) .app-only{display:none}
+@media(max-width:600px){.hdbtns{width:100%}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap hd">
+  <div>
+   <h1>Befundbögen</h1>
+   <p class="lead">Alle 20 Vorlagen für die physiotherapeutische Untersuchung nach ICF, als originale Word-Dateien. Hier bleiben sie immer leer, so oft du sie brauchst.</p>
+   <ol class="steps">
+    <li><b>1</b>Herunterladen</li>
+    <li><b>2</b>In Word ausfüllen</li>
+    <li><b>3</b>Weiterleiten</li>
+   </ol>
+  </div>
+  <div class="hdbtns">
+   <button class="zip" id="zip" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+    <span class="web-only">Alle 20 als ZIP</span><span class="app-only">Alle 20 speichern</span>
+   </button>
+   <a class="appbtn" href="app/Befundboegen.apk" download="Befundboegen.apk">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+    Android-App laden
+   </a>
+  </div>
+ </div>
+</header>
+
+<div class="bar">
+ <div class="wrap">
+  <label class="search">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <input id="q" type="search" placeholder="Formular suchen, z. B. Reflexe" autocomplete="off" aria-label="Formular suchen">
+  </label>
+  <nav class="tabs scroll" id="tabs" aria-label="Bereiche"></nav>
+ </div>
+</div>
+
+<main class="band">
+ <div class="wrap">
+  <div id="list"></div>
+  <p class="empty" id="empty">Kein Formular passt zu deiner Suche.</p>
+ </div>
+</main>
+<footer><div class="wrap">Vorlagen: Befund ICF, BFS für Physiotherapie Cham. Die Vorschaubilder sind nur zur Orientierung, heruntergeladen wird immer die originale Word-Datei.<span class="app-only"> Gespeicherte Formulare findest du unter Downloads/Befundbögen.</span></div></footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovt">
+ <div class="ovh">
+  <h3 id="ovt"></h3>
+  <a class="dl" id="ovdl" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Herunterladen</a>
+  <button class="x" id="ovx" type="button" aria-label="Vorschau schließen">×</button>
+ </div>
+ <div class="pages" id="pages"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* In the Android app a native bridge saves files to Downloads; on the web, plain download links. */
+const APP = typeof window.BefundApp !== "undefined";
+if (APP) document.documentElement.classList.add("is-app");
+
+const FORMS = {
+ "icf-deckblatt":["ICF-Deckblatt",3,"Patientendaten, Anamnese, Ziele und Maßnahmen"],
+ "psychisch-kognitiver-bereich":["Psychisch-kognitiver Bereich",1,"Bewusstsein, Psychomotorik, Kontakt und Kommunikation"],
+ "kinder-vor-abschluss-der-vertikalisierung":["Kinder vor Abschluss der Vertikalisierung",1,"Alter, Geburtsverlauf, Apgar und allgemeine Fragen"],
+ "koerperbau-laengenmessung":["Körperbau – Längenmessung",1,"Arm- und Beinlängen rechts und links"],
+ "koerperbau-umfangmessung":["Körperbau – Umfangmessung",1,"Umfänge der Extremitäten im Seitenvergleich"],
+ "palpation-peripherer-pulse":["Palpation peripherer Pulse",1,"Arme und Beine, tastbar und Seitenvergleich"],
+ "untersuchung-einer-region":["Untersuchung einer Region",1,"Region, Testverfahren und Auffälligkeiten"],
+ "rom-neutral-null-methode":["ROM (Neutral-Null-Methode)",2,"Untere und obere Extremität, aktiv und passiv"],
+ "muskelpruefung":["Muskelprüfung",3,"Muskeltest mit Segment und Nerv"],
+ "grobe-kraft":["Grobe Kraft",1,"Muskelgruppe, Kraftwert, ASTE und Interpretation"],
+ "reflexe":["Reflexe",1,"Eigenreflexe und zusätzliche Reaktionen"],
+ "sensibilitaet-und-schmerzstatus":["Sensibilität und Schmerzstatus",1,"Körperschema mit Schmerzbeschreibung"],
+ "sensibilitaet-und-bewegungsempfinden":["Sensibilität und Bewegungsempfinden",2,"Tast- und Temperaturempfinden, Stereognosie, Lageempfinden"],
+ "nervale-strukturen-seitenvergleich":["Nervale Strukturen im Seitenvergleich",1,"ULTT, Slump, Lasègue, Bragard, Neri"],
+ "koordination":["Koordination",1,"Zielbewegungen, Rebound, Diadochokinese"],
+ "beobachten-der-motorik":["Beobachten der Motorik",1,"Zwei Ausgangsstellungen von Kopf bis Fuß"],
+ "bewegungsuebergaenge":["Bewegungsübergänge",1,"Positionswechsel mit Angabe der Qualität"],
+ "ganganalyse":["Ganganalyse",1,"Gangphasen und Beobachtungen rechts und links"],
+ "funktionstest-und-selbstversorgung":["Funktionstest und Selbstversorgung",1,"Fähigkeiten mit Score von 0 bis 3"],
+ "eigene-testanordnung":["Eigene Testanordnung",1,"Eigener Test plus Goal Attainment Scale"]
+};
+const GROUPS = [
+ ["deckblatt","Deckblatt & Anamnese","Der Einstieg in jeden Befund",["icf-deckblatt","psychisch-kognitiver-bereich","kinder-vor-abschluss-der-vertikalisierung"]],
+ ["messung","Inspektion & Messung","Körperbau, Pulse und regionale Untersuchung",["koerperbau-laengenmessung","koerperbau-umfangmessung","palpation-peripherer-pulse","untersuchung-einer-region"]],
+ ["kraft","Beweglichkeit & Kraft","Gelenkmessung und Muskeltests",["rom-neutral-null-methode","muskelpruefung","grobe-kraft"]],
+ ["neuro","Neurologie & Sensibilität","Reflexe, Sensibilität, Nerven und Koordination",["reflexe","sensibilitaet-und-schmerzstatus","sensibilitaet-und-bewegungsempfinden","nervale-strukturen-seitenvergleich","koordination"]],
+ ["motorik","Motorik & Funktion","Bewegung beobachten und Alltag testen",["beobachten-der-motorik","bewegungsuebergaenge","ganganalyse","funktionstest-und-selbstversorgung","eigene-testanordnung"]]
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>';
+const fileName = id => FORMS[id][0] + ".docx";
+const fileUrl = id => `files/${id}.docx`;
+
+$("tabs").innerHTML = GROUPS.map(g => `<a href="#${g[0]}">${esc(g[1])} <span>${g[3].length}</span></a>`).join("");
+$("list").innerHTML = GROUPS.map(g => `
+ <section id="${g[0]}" data-g>
+  <h2>${esc(g[1])}</h2><p class="sub">${esc(g[2])}</p>
+  <div class="grid">${g[3].map(id => { const [t,p,d] = FORMS[id]; return `
+   <article class="card" data-id="${id}" data-s="${esc((t+" "+d).toLowerCase())}">
+    <button class="sheet" type="button" data-prev="${id}" aria-label="Vorschau: ${esc(t)}">
+     <img src="img/${id}-t1.jpg" alt="" loading="lazy">
+     <span class="pg">${p} ${p>1?"Seiten":"Seite"}</span>
+    </button>
+    <div class="info"><h3>${esc(t)}</h3><p>${esc(d)}</p>
+     <a class="dl" href="${fileUrl(id)}" download="${esc(fileName(id))}" data-dl="${id}">${ICON}Herunterladen</a></div>
+   </article>`; }).join("")}</div>
+ </section>`).join("");
+
+/* Search */
+$("q").addEventListener("input", e => {
+ const q = e.target.value.trim().toLowerCase();
+ let any = false;
+ document.querySelectorAll("section[data-g]").forEach(sec => {
+  let n = 0;
+  sec.querySelectorAll(".card").forEach(c => { const hit = !q || c.dataset.s.includes(q); c.style.display = hit ? "" : "none"; if (hit) n++; });
+  sec.style.display = n ? "" : "none"; if (n) any = true;
+ });
+ $("empty").style.display = any ? "none" : "block";
+});
+
+/* Toast */
+let tt;
+const toast = msg => { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 3600); };
+
+/* Download: native in the app, link everywhere else */
+const handleDl = (e, id) => {
+ if (!APP) return; /* the link's own download does the work */
+ e.preventDefault();
+ try { window.BefundApp.save(id, fileName(id)); } catch { toast("Speichern hat nicht geklappt. Bitte nochmal versuchen."); }
+};
+
+/* ZIP (web) or save all (app) */
+let zipBusy = false;
+$("zip").addEventListener("click", async e => {
+ if (APP) {
+  const all = GROUPS.flatMap(g => g[3].map(id => [id, fileName(id)]));
+  try { window.BefundApp.saveAll(JSON.stringify(all)); } catch { toast("Speichern hat nicht geklappt."); }
+  return;
+ }
+ if (zipBusy) return;
+ zipBusy = true;
+ const btn = e.currentTarget, label = btn.querySelector(".web-only"), old = label.textContent;
+ label.textContent = "Wird gepackt…";
+ try {
+  if (!window.JSZip) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "vendor/jszip.min.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  const zip = new window.JSZip();
+  for (const g of GROUPS) for (const id of g[3]) {
+   const r = await fetch(fileUrl(id)); if (!r.ok) throw new Error("fetch");
+   zip.file(fileName(id), await r.blob());
+  }
+  const url = URL.createObjectURL(await zip.generateAsync({type: "blob"}));
+  const a = document.createElement("a"); a.href = url; a.download = "Befundbögen.zip";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+ } catch { toast("Das ZIP konnte nicht erstellt werden. Lade die Formulare einzeln."); }
+ finally { label.textContent = old; zipBusy = false; }
+});
+
+/* Preview */
+let current = null, lastFocus = null;
+const openPrev = id => {
+ current = id; lastFocus = document.activeElement;
+ const [t, p] = FORMS[id];
+ $("ovt").textContent = t;
+ $("ovdl").href = fileUrl(id); $("ovdl").setAttribute("download", fileName(id));
+ $("pages").innerHTML = Array.from({length: p}, (_, i) => `<img src="img/${id}-p${i+1}.jpg" alt="${esc(t)}, Seite ${i+1}" loading="lazy">`).join("");
+ $("pages").scrollTop = 0;
+ $("ov").classList.add("on");
+ document.body.style.overflow = "hidden";
+ $("ovx").focus();
+};
+const closePrev = () => { $("ov").classList.remove("on"); document.body.style.overflow = ""; current = null; if (lastFocus) lastFocus.focus(); };
+$("ovx").addEventListener("click", closePrev);
+$("ovdl").addEventListener("click", e => { if (current) handleDl(e, current); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && current) closePrev(); });
+/* Android back button: close the preview first */
+window.befundBack = () => { if (current) { closePrev(); return true; } return false; };
+
+$("list").addEventListener("click", e => {
+ const d = e.target.closest("[data-dl]"); if (d) return handleDl(e, d.dataset.dl);
+ const p = e.target.closest("[data-prev]"); if (p) openPrev(p.dataset.prev);
+});
+
+/* Offline use as an installed web app */
+if (!APP && "serviceWorker" in navigator && location.protocol === "https:") {
+ navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+}
+</script>
+</body>
+</html>

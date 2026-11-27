@@ -1,0 +1,54 @@
+plugins {
+    id "com.android.application"
+}
+
+// Release signing: set BEFUND_KEYSTORE (path) and BEFUND_KS_PASS before building.
+// Without them the release build is signed with the debug key.
+def keystorePath = System.getenv("BEFUND_KEYSTORE")
+
+android {
+    namespace "de.leonyx23.befund"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "de.leonyx23.befund"
+        minSdk 29
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        if (keystorePath) {
+            release {
+                storeFile file(keystorePath)
+                storePassword System.getenv("BEFUND_KS_PASS")
+                keyAlias "befund"
+                keyPassword System.getenv("BEFUND_KS_PASS")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig keystorePath ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    // The app ships the same web page as the docs/ folder (GitHub Pages).
+    sourceSets {
+        main {
+            assets.srcDirs = ["../../docs"]
+        }
+    }
+    androidResources {
+        // Leave out the APK itself, the service worker and the web manifest.
+        ignoreAssetsPattern "!.svn:!.git:!.*:!<dir>app:!sw.js:!manifest.webmanifest:!*~"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

@@ -1,0 +1,88 @@
+/* Befundbögen: keeps every form available offline once the page has been opened. */
+const CACHE = "befund-v1";
+const FILES = [
+  "./",
+  "index.html",
+  "manifest.webmanifest",
+  "icon-192.png",
+  "icon-512.png",
+  "apple-touch-icon.png",
+  "vendor/jszip.min.js",
+  "files/beobachten-der-motorik.docx",
+  "files/bewegungsuebergaenge.docx",
+  "files/eigene-testanordnung.docx",
+  "files/funktionstest-und-selbstversorgung.docx",
+  "files/ganganalyse.docx",
+  "files/grobe-kraft.docx",
+  "files/icf-deckblatt.docx",
+  "files/kinder-vor-abschluss-der-vertikalisierung.docx",
+  "files/koerperbau-laengenmessung.docx",
+  "files/koerperbau-umfangmessung.docx",
+  "files/koordination.docx",
+  "files/muskelpruefung.docx",
+  "files/nervale-strukturen-seitenvergleich.docx",
+  "files/palpation-peripherer-pulse.docx",
+  "files/psychisch-kognitiver-bereich.docx",
+  "files/reflexe.docx",
+  "files/rom-neutral-null-methode.docx",
+  "files/sensibilitaet-und-bewegungsempfinden.docx",
+  "files/sensibilitaet-und-schmerzstatus.docx",
+  "files/untersuchung-einer-region.docx",
+  "img/beobachten-der-motorik-p1.jpg",
+  "img/beobachten-der-motorik-t1.jpg",
+  "img/bewegungsuebergaenge-p1.jpg",
+  "img/bewegungsuebergaenge-t1.jpg",
+  "img/eigene-testanordnung-p1.jpg",
+  "img/eigene-testanordnung-t1.jpg",
+  "img/funktionstest-und-selbstversorgung-p1.jpg",
+  "img/funktionstest-und-selbstversorgung-t1.jpg",
+  "img/ganganalyse-p1.jpg",
+  "img/ganganalyse-t1.jpg",
+  "img/grobe-kraft-p1.jpg",
+  "img/grobe-kraft-t1.jpg",
+  "img/icf-deckblatt-p1.jpg",
+  "img/icf-deckblatt-p2.jpg",
+  "img/icf-deckblatt-p3.jpg",
+  "img/icf-deckblatt-t1.jpg",
+  "img/kinder-vor-abschluss-der-vertikalisierung-p1.jpg",
+  "img/kinder-vor-abschluss-der-vertikalisierung-t1.jpg",
+  "img/koerperbau-laengenmessung-p1.jpg",
+  "img/koerperbau-laengenmessung-t1.jpg",
+  "img/koerperbau-umfangmessung-p1.jpg",
+  "img/koerperbau-umfangmessung-t1.jpg",
+  "img/koordination-p1.jpg",
+  "img/koordination-t1.jpg",
+  "img/muskelpruefung-p1.jpg",
+  "img/muskelpruefung-p2.jpg",
+  "img/muskelpruefung-p3.jpg",
+  "img/muskelpruefung-t1.jpg",
+  "img/nervale-strukturen-seitenvergleich-p1.jpg",
+  "img/nervale-strukturen-seitenvergleich-t1.jpg",
+  "img/palpation-peripherer-pulse-p1.jpg",
+  "img/palpation-peripherer-pulse-t1.jpg",
+  "img/psychisch-kognitiver-bereich-p1.jpg",
+  "img/psychisch-kognitiver-bereich-t1.jpg",
+  "img/reflexe-p1.jpg",
+  "img/reflexe-t1.jpg",
+  "img/rom-neutral-null-methode-p1.jpg",
+  "img/rom-neutral-null-methode-p2.jpg",
+  "img/rom-neutral-null-methode-t1.jpg",
+  "img/sensibilitaet-und-bewegungsempfinden-p1.jpg",
+  "img/sensibilitaet-und-bewegungsempfinden-p2.jpg",
+  "img/sensibilitaet-und-bewegungsempfinden-t1.jpg",
+  "img/sensibilitaet-und-schmerzstatus-p1.jpg",
+  "img/sensibilitaet-und-schmerzstatus-t1.jpg",
+  "img/untersuchung-einer-region-p1.jpg",
+  "img/untersuchung-einer-region-t1.jpg"
+];
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener("fetch", e => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== "GET" || url.origin !== location.origin || url.pathname.endsWith(".apk")) return;
+  e.respondWith(caches.match(e.request, {ignoreSearch: true}).then(hit => hit || fetch(e.request)));
+});
