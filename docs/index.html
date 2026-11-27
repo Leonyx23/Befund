@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Befundbögen</title>
-<meta name="description" content="20 Word-Vorlagen für die physiotherapeutische Untersuchung nach ICF zum Herunterladen.">
+<meta name="description" content="28 Word-Vorlagen für die physiotherapeutische Untersuchung nach ICF zum Herunterladen.">
 <meta name="theme-color" content="#0b6e83">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -59,7 +59,7 @@ h2{font-size:22px;line-height:1.2;margin:0 0 4px;font-weight:700}
 .sheet:hover img{transform:translateY(-3px)}
 .sheet .pg{position:absolute;right:10px;bottom:10px;padding:2px 8px;border-radius:999px;background:var(--card);color:var(--soft);font-size:13px}
 .info{display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px;flex:1}
-.info h3{margin:0;font-size:16px;line-height:1.25;font-weight:700}
+.info h3{margin:0;font-size:16px;line-height:1.25;font-weight:700;hyphens:auto;overflow-wrap:break-word}
 .info p{margin:0;color:var(--soft);font-size:14px;line-height:1.4;flex:1}
 .dl{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:10px;background:var(--band);color:var(--bandInk);font-weight:700;font-size:15px}
 .dl svg{width:18px;height:18px;flex:none}
@@ -97,7 +97,7 @@ html:not(.is-app) .app-only{display:none}
  <div class="wrap hd">
   <div>
    <h1>Befundbögen</h1>
-   <p class="lead">Alle 20 Vorlagen für die physiotherapeutische Untersuchung nach ICF, als originale Word-Dateien. Hier bleiben sie immer leer, so oft du sie brauchst.</p>
+   <p class="lead">Alle <span data-count>28</span> Vorlagen für die physiotherapeutische Untersuchung nach ICF, als originale Word-Dateien. Hier bleiben sie immer leer, so oft du sie brauchst.</p>
    <ol class="steps">
     <li><b>1</b>Herunterladen</li>
     <li><b>2</b>In Word ausfüllen</li>
@@ -107,7 +107,7 @@ html:not(.is-app) .app-only{display:none}
   <div class="hdbtns">
    <button class="zip" id="zip" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
-    <span class="web-only">Alle 20 als ZIP</span><span class="app-only">Alle 20 speichern</span>
+    <span class="web-only">Alle <span data-count>28</span> als ZIP</span><span class="app-only">Alle <span data-count>28</span> speichern</span>
    </button>
    <a class="appbtn" href="app/Befundboegen.apk" download="Befundboegen.apk">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
@@ -171,15 +171,26 @@ const FORMS = {
  "bewegungsuebergaenge":["Bewegungsübergänge",1,"Positionswechsel mit Angabe der Qualität"],
  "ganganalyse":["Ganganalyse",1,"Gangphasen und Beobachtungen rechts und links"],
  "funktionstest-und-selbstversorgung":["Funktionstest und Selbstversorgung",1,"Fähigkeiten mit Score von 0 bis 3"],
- "eigene-testanordnung":["Eigene Testanordnung",1,"Eigener Test plus Goal Attainment Scale"]
+ "eigene-testanordnung":["Eigene Testanordnung",1,"Eigener Test plus Goal Attainment Scale"],
+ "icf-uebersicht":["ICF-Übersicht",1,"Körperstruktur, Aktivität, Partizipation und Kontextfaktoren"],
+ "sichtbefund-und-bodychart":["Sichtbefund und Bodychart",1,"Körperschema von vorne, hinten und seitlich"],
+ "allgemeiner-tonus-und-kennmuskeln":["Allgemeiner Tonus und Kennmuskeln",1,"Tonus mit ROM und Tempo im Seitenvergleich"],
+ "auffaellige-bewegungskomponenten-und-vorzugshaltungen":["Auffällige Bewegungskomponenten und Vorzugshaltungen",1,"Konstante Abweichungen und Kompensation über mehrere ASTEN"],
+ "atembefund":["Atembefund",2,"Thoraxbeweglichkeit, Atemform, Husten und Atemhilfsmuskeln"],
+ "belastbarkeit-und-vitalfunktion":["Belastbarkeit und Vitalfunktion",1,"Puls, Atemfrequenz, Belastungsskala, TUG und 6-Minuten-Gehtest"],
+ "befund-mamma-ablatio":["Befund Mamma ablatio",1,"Umfänge, Schulter, HWS, Ellbogen und Handgelenk"],
+ "befund-wochenbett":["Befund Wochenbett",1,"Schwangerschaft, Entbindung, Kind und Wochenbett"]
 };
 const GROUPS = [
- ["deckblatt","Deckblatt & Anamnese","Der Einstieg in jeden Befund",["icf-deckblatt","psychisch-kognitiver-bereich","kinder-vor-abschluss-der-vertikalisierung"]],
- ["messung","Inspektion & Messung","Körperbau, Pulse und regionale Untersuchung",["koerperbau-laengenmessung","koerperbau-umfangmessung","palpation-peripherer-pulse","untersuchung-einer-region"]],
+ ["deckblatt","Deckblatt & Anamnese","Der Einstieg in jeden Befund",["icf-deckblatt","icf-uebersicht","psychisch-kognitiver-bereich","kinder-vor-abschluss-der-vertikalisierung"]],
+ ["messung","Inspektion & Messung","Sichtbefund, Körperbau, Pulse und regionale Untersuchung",["sichtbefund-und-bodychart","koerperbau-laengenmessung","koerperbau-umfangmessung","palpation-peripherer-pulse","untersuchung-einer-region"]],
  ["kraft","Beweglichkeit & Kraft","Gelenkmessung und Muskeltests",["rom-neutral-null-methode","muskelpruefung","grobe-kraft"]],
- ["neuro","Neurologie & Sensibilität","Reflexe, Sensibilität, Nerven und Koordination",["reflexe","sensibilitaet-und-schmerzstatus","sensibilitaet-und-bewegungsempfinden","nervale-strukturen-seitenvergleich","koordination"]],
- ["motorik","Motorik & Funktion","Bewegung beobachten und Alltag testen",["beobachten-der-motorik","bewegungsuebergaenge","ganganalyse","funktionstest-und-selbstversorgung","eigene-testanordnung"]]
+ ["neuro","Neurologie & Sensibilität","Tonus, Reflexe, Sensibilität, Nerven und Koordination",["allgemeiner-tonus-und-kennmuskeln","reflexe","sensibilitaet-und-schmerzstatus","sensibilitaet-und-bewegungsempfinden","nervale-strukturen-seitenvergleich","koordination"]],
+ ["motorik","Motorik & Funktion","Bewegung beobachten und Alltag testen",["beobachten-der-motorik","auffaellige-bewegungskomponenten-und-vorzugshaltungen","bewegungsuebergaenge","ganganalyse","funktionstest-und-selbstversorgung","eigene-testanordnung"]],
+ ["atmung","Atmung & Belastbarkeit","Atembefund und Vitalfunktionen unter Belastung",["atembefund","belastbarkeit-und-vitalfunktion"]],
+ ["spezial","Spezielle Befunde","Gynäkologie und Onkologie",["befund-mamma-ablatio","befund-wochenbett"]]
 ];
+document.querySelectorAll("[data-count]").forEach(e => e.textContent = Object.keys(FORMS).length);
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>';
@@ -234,7 +245,7 @@ $("zip").addEventListener("click", async e => {
  }
  if (zipBusy) return;
  zipBusy = true;
- const btn = e.currentTarget, label = btn.querySelector(".web-only"), old = label.textContent;
+ const btn = e.currentTarget, label = btn.querySelector(".web-only"), old = label.innerHTML;
  label.textContent = "Wird gepackt…";
  try {
   if (!window.JSZip) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "vendor/jszip.min.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
@@ -248,7 +259,7 @@ $("zip").addEventListener("click", async e => {
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
  } catch { toast("Das ZIP konnte nicht erstellt werden. Lade die Formulare einzeln."); }
- finally { label.textContent = old; zipBusy = false; }
+ finally { label.innerHTML = old; zipBusy = false; }
 });
 
 /* Preview */
